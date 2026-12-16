@@ -78,8 +78,6 @@ jobs:
         run: npm run generate:live-data
 
       - name: build production bundle
-        env:
-          VITE_SPOTIFY_NOW_PLAYING_URL: https://spotify-proxy.md-sarfarazalam840.workers.dev
         run: npm run build
 
       - name: pack release artifact
@@ -107,6 +105,8 @@ jobs:
     steps:
       - name: configure github pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: deploy to github pages
         id: deployment
